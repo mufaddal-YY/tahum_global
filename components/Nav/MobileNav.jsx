@@ -75,11 +75,11 @@ const MobileNav = ({ categoryData }) => {
             className="text-md font-semibold text-white px-4 py-2">
             <SheetClose>About</SheetClose>
           </Link>
-          <Link
+          {/* <Link
             href={"/blog"}
             className="text-md font-semibold text-white px-4 py-2">
             <SheetClose>Blog</SheetClose>
-          </Link>
+          </Link> */}
 
           {/* <Link
             href={"/contact"}

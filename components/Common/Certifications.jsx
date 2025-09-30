@@ -49,7 +49,7 @@ const Certifications = ({ certificationData }) => {
             <h4 className="text-3xl lg:text-4xl mb-4 text-primary font-semibold">
               {item?.headline}
             </h4>
-            <p className="text-md w-full lg:w-3/4 lg:text-lg mb-4 text-primary font-regular">
+            <p className="text-md w-full lg:w-3/4 mb-4 text-gray-600 font-regular">
               {item?.subHeadline}
             </p>
           </article>

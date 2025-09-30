@@ -26,9 +26,8 @@ const CategoriesBento = ({ categoryData }) => {
           <h4 className="text-3xl lg:text-4xl mb-4 text-primary font-semibold">
             Categories we offer
           </h4>
-          <p className="text-md w-full lg:w-3/4 lg:text-lg mb-4 text-primary font-regular">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt Lorem ipsum dolor sit amet,
+          <p className="text-md w-full lg:w-3/4 mb-4 text-gray-600 font-regular">
+          We provide a wide selection of premium organic and wellness products including natural sweeteners, herbal powders, whole spices, grains, oils, teas, and health supplements. Our carefully curated range caters to global markets, ensuring authenticity, freshness, and nutritional value in every product delivered.
           </p>
         </div>
       </section>
@@ -46,9 +45,13 @@ const CategoriesBento = ({ categoryData }) => {
                 fill
                 className="object-cover transform transition-transform duration-500 ease-in-out hover:scale-105"
               />
-              <div className="absolute bottom-2 w-3/4 h-12 text-center left-1/2 transform -translate-x-1/2 bg-white text-primary font-semibold px-4 py-3 rounded-lg shadow">
-                {cat.headline}
-              </div>
+              <Link href={`/categories/${cat.slug}`} className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-3/4">
+                <Button
+                  variant="secondary"
+                  className="w-full h-12 bg-white cursor-pointer text-primary font-semibold px-4 py-3 rounded-lg shadow hover:bg-gray-50 transition-colors duration-200">
+                  {cat.headline}
+                </Button>
+              </Link>
             </div>
           ))}{" "}
         </div>
@@ -67,14 +70,18 @@ const CategoriesBento = ({ categoryData }) => {
                   objectPosition="center center"
                   className="object-cover transform transition-transform duration-500 ease-in-out hover:scale-105"
                 />
-                <div className="absolute bottom-2 w-3/4 h-12 text-center left-1/2 transform -translate-x-1/2 bg-white text-primary font-semibold px-6 py-3 rounded-lg shadow">
-                  {data?.headline}
-                </div>
+                <Link href={`/categories/${data?.slug}`} className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-3/4">
+                  <Button
+                    variant="secondary"
+                    className="w-full h-12 bg-white text-primary cursor-pointer font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-50 transition-colors duration-200">
+                    {data?.headline}
+                  </Button>
+                </Link>
                 <div className="absolute top-2 right-2 max-w-sm">
                   <Link href={`/categories/${data?.slug}`}>
                     <Button
                       variant="secondary"
-                      className="bg-white items-center">
+                      className="bg-white cursor-pointer items-center">
                       <ArrowRight />
                     </Button>
                   </Link>
@@ -86,7 +93,7 @@ const CategoriesBento = ({ categoryData }) => {
 
         {/* Third Column */}
         <div className="flex flex-col gap-4 col-span-1">
-          {categoryData.slice(2).map((cat) => (
+          {categoryData.slice(3, 5).map((cat) => (
             <div
               key={cat._id}
               className="relative w-full h-[300px] md:h-[250px] lg:h-[300px] rounded-xl overflow-hidden">
@@ -96,9 +103,13 @@ const CategoriesBento = ({ categoryData }) => {
                 fill
                 className="object-cover transform transition-transform duration-500 ease-in-out hover:scale-105"
               />
-              <div className="absolute w-3/4 h-12 text-center bottom-2 left-1/2 transform -translate-x-1/2 bg-white text-primary font-semibold px-2 py-3 rounded-lg shadow">
-                {cat.headline}
-              </div>
+              <Link href={`/categories/${cat.slug}`} className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-3/4">
+                <Button
+                  variant="secondary"
+                  className="w-full h-12 bg-white cursor-pointer text-primary font-semibold px-2 py-3 rounded-lg shadow hover:bg-gray-50 transition-colors duration-200">
+                  {cat.headline}
+                </Button>
+              </Link>
             </div>
           ))}
         </div>

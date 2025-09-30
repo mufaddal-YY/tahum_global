@@ -134,7 +134,8 @@ const HeroBanner = ({ homeData, categoryDetail, productsData }) => {
                             productTitle={data?.productTitle}
                             subTitle={data?.subTitle}
                             productSlug={data?.productSlug}
-                            slug={categoryDetail?.slug}
+                            categorySlug={data?.categorySlug}
+                            categoryName={data?.categoryName}
                           />
                         </CarouselItem>
                       ))}

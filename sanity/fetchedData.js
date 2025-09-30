@@ -137,6 +137,40 @@ export async function getProductDetailData(productSlug) {
   );
 }
 
+export async function getAllProductsData() {
+  const result = await client.fetch(
+    groq`*[_type == "categories"]{
+      _id,
+      headline,
+      "categorySlug": slug.current,
+      products[]{
+        productTitle,
+        "productSlug": productSlug.current,
+        subTitle,
+        "thumbnailImage": thumbnailImage.asset->url,
+      }
+    }`,
+    {},
+    defaultFetchOptions
+  );
+  
+  // Flatten all products from all categories
+  const allProducts = [];
+  result.forEach(category => {
+    if (category.products) {
+      category.products.forEach(product => {
+        allProducts.push({
+          ...product,
+          categoryName: category.headline,
+          categorySlug: category.categorySlug
+        });
+      });
+    }
+  });
+  
+  return allProducts;
+}
+
 export async function getCertificationsData() {
   const result = await client.fetch(
     groq`*[_type == "certifications"]{

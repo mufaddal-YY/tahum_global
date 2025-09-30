@@ -11,6 +11,7 @@ import {
   getCategoryDetailData,
   getCertificationsData,
   getHomeData,
+  getAllProductsData,
 } from "@/sanity/fetchedData";
 
 export const metadata = {
@@ -24,16 +25,16 @@ export default async function Home() {
   const blogData = await getBlogData();
   const categoryData = await getCategoryData();
   const categoryDetail = await getCategoryDetailData("millets");
-  const productsData = categoryDetail.products;
+  const allProductsData = await getAllProductsData();
 
   return (
     <main>
-      <HeroBanner homeData={homeData} categoryData={categoryDetail} productsData={productsData} />
+      <HeroBanner homeData={homeData} categoryData={categoryDetail} productsData={allProductsData} />
       <CategoriesBento categoryData={categoryData} />
       <WhoWeAre homeData={homeData} />
       <WhyChooseUs homeData={homeData} />
       <Certifications certificationData={certificationData} />
-      <BlogSection blogData={blogData} />
+      {/* <BlogSection blogData={blogData} /> */}
       <Cta /> {/*done*/}
     </main>
   );
