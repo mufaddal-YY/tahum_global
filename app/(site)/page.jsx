@@ -1,41 +1,41 @@
 import Certifications from "@/components/Common/Certifications";
 import Cta from "@/components/Common/Cta";
-import BlogSection from "@/components/HomePage/BlogSection";
 import CategoriesBento from "@/components/HomePage/CategoriesBento";
 import HeroBanner from "@/components/HomePage/HeroBanner";
 import WhoWeAre from "@/components/HomePage/WhoWeAre";
 import WhyChooseUs from "@/components/HomePage/WhyChooseUs";
+import { getCertificationsData, getHomeData } from "@/sanity/fetchedData";
 import {
-  getBlogData,
-  getCategoryData,
-  getCategoryDetailData,
-  getCertificationsData,
-  getHomeData,
-  getAllProductsData,
-} from "@/sanity/fetchedData";
+  bagasseCategories,
+  bagasseHero,
+  getAllBagasseProducts,
+} from "@/lib/bagasseData";
 
 export const metadata = {
-  title: "Tahum Global LLP",
-  description: "",
+  title: "Tahum Global LLP | Exporters of Premium Bagasse Products",
+  description:
+    "Global standard exporters of premium bagasse tableware: compostable plates, bowls and meal trays in bulk, trusted by international buyers.",
 };
 
 export default async function Home() {
   const homeData = await getHomeData();
   const certificationData = await getCertificationsData();
-  const blogData = await getBlogData();
-  const categoryData = await getCategoryData();
-  const categoryDetail = await getCategoryDetailData("millets");
-  const allProductsData = await getAllProductsData();
+
+  // Hero copy is bagasse-specific; everything else in the home doc stays from Sanity.
+  const heroData = homeData.map((item) => ({
+    ...item,
+    headline: bagasseHero.headline,
+    subHeadline: bagasseHero.subHeadline,
+  }));
 
   return (
     <main>
-      <HeroBanner homeData={homeData} categoryData={categoryDetail} productsData={allProductsData} />
-      <CategoriesBento categoryData={categoryData} />
+      <HeroBanner homeData={heroData} productsData={getAllBagasseProducts()} />
+      <CategoriesBento categoryData={bagasseCategories} />
       <WhoWeAre homeData={homeData} />
       <WhyChooseUs homeData={homeData} />
       <Certifications certificationData={certificationData} />
-      {/* <BlogSection blogData={blogData} /> */}
-      <Cta /> {/*done*/}
+      <Cta />
     </main>
   );
 }

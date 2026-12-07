@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/public/logo.png";
+import TahaImpexLogo from "@/public/taha-impex-logo.png";
 import { MdEmail, MdCall } from "react-icons/md";
 import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
 
@@ -66,7 +67,7 @@ const Footer = ({ categoryData, contactData }) => {
             </div>
             <div className="py-2">
               <ul className="flex flex-col gap-4 text-sm">
-                {categoryData.map((item) => (
+                {categoryData?.map((item) => (
                   <li className="text-md capitalize" key={item?.headline}>
                     <Link href={`/categories/${item?.slug}`}>
                       {item?.headline}
@@ -102,34 +103,44 @@ const Footer = ({ categoryData, contactData }) => {
           <div className="gap-2 mb-4 w-full md:w-1/2 lg:w-1/4 p-2">
             <div className="mb-2 border-b-[1px] border-gray-400">
               <h3 className="text-[18px] uppercase md:text-md font-semibold mb-4">
-                Channel Parteners
+                Channel Partners
               </h3>
             </div>
             <div className="py-2">
-              {/* <ul className="flex flex-col gap-4 text-sm">
-                <li className="text-md capitalize">
-                  <Link href={`tel:+91-1234567890`} className="flex gap-2">
-                    <span className="text-xl text-primary">
-                      <MdCall />
-                    </span>
-                    Call us: +91-1234567890
-                  </Link>
-                </li>
-                <li className="text-md">
-                  <Link href={`/`} className="flex gap-2">
-                    <span className="text-xl text-primary">
-                      <MdEmail />
-                    </span>
-                    Email us: info@tahumglobal.com
-                  </Link>
-                </li>
-              </ul> */}
+              <Link
+                href="https://www.taha-impex.ae"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center hover:opacity-80 transition-opacity duration-200">
+                <Image
+                  src={TahaImpexLogo}
+                  alt="Taha Impex logo"
+                  width={113}
+                  height={64}
+                  className="h-12 w-auto"
+                />
+              </Link>
+              <address className="mt-3 not-italic">
+                <div className="text-sm font-semibold text-primary">
+                  Taha Impex
+                </div>
+                <p className="text-xs text-gray-700 leading-relaxed mt-1">
+                  207, Saheel Tower 1, Al Nahda 1, Dubai, United Arab Emirates
+                </p>
+                <Link
+                  href="https://www.taha-impex.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#1D3974] hover:underline mt-1 inline-block">
+                  www.taha-impex.ae
+                </Link>
+              </address>
             </div>
           </div>
         </div>
         <hr />
         <div className="py-2 text-center font-regular items-center text-md text-primary">
-          <span>© 2025 Tahum Global LLP. All Rights Reserved.</span>
+          <span>© 2026 Tahum Global LLP. All Rights Reserved.</span>
         </div>
       </div>
     </section>

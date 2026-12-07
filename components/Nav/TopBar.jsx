@@ -1,41 +1,31 @@
 import React from "react";
 import { MdCall, MdEmail } from "react-icons/md";
-import { Button } from "../ui/button";
 import Link from "next/link";
-import { IoLogoWhatsapp } from "react-icons/io";
 
 const TopBar = ({ contactData }) => {
   return (
     <main className="bg-primary w-full fixed top-0 z-[1000]">
       <section className="container p-2">
         {contactData?.map((data, idx) => (
-          <article className="flex justify-between items-center w-full" key={idx}>
-            {/* Left item on mobile, hidden on large */}
-            <Link
-              target="_blank"
-              className="flex gap-2 items-center text-md font-medium text-white lg:hidden"
-              href={`mailto:${data?.email}`}>
-              <MdEmail /> Email us
-            </Link>
-
-            {/* Right item on mobile, hidden on large */}
-            <Link
-              className="flex gap-2 items-center text-md font-medium text-white lg:hidden"
-              href={`tel:${data?.contact}`}>
-              <MdCall /> {data?.contact}
-            </Link>
-
-            {/* Both items together on right side for lg and up */}
-            <div className="hidden lg:flex gap-4 ml-auto">
+          <article
+            className="flex justify-center lg:justify-end items-center w-full"
+            key={idx}>
+            <div className="flex items-center gap-3 lg:gap-4">
               <Link
                 target="_blank"
-                className="flex gap-2 items-center text-md font-medium text-white"
+                className="flex gap-2 items-center text-sm sm:text-md font-medium text-white"
                 href={`mailto:${data?.email}`}>
                 <MdEmail /> Email us
               </Link>
 
+              {/* Separator between email and phone */}
+              <span
+                aria-hidden="true"
+                className="h-4 w-px bg-white/60 shrink-0"
+              />
+
               <Link
-                className="flex gap-2 items-center text-md font-medium text-white"
+                className="flex gap-2 items-center text-sm sm:text-md font-medium text-white whitespace-nowrap"
                 href={`tel:${data?.contact}`}>
                 <MdCall /> {data?.contact}
               </Link>

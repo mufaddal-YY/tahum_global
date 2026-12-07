@@ -7,7 +7,8 @@ import Header from "@/components/Nav/Header";
 import Footer from "@/components/Nav/Footer";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { getCategoryData, getContactData } from "@/sanity/fetchedData";
+import { getContactData } from "@/sanity/fetchedData";
+import { bagasseCategories } from "@/lib/bagasseData";
 import ProgressBars from "@/components/Nav/ProgressBar";
 
 const poppins = Poppins({
@@ -17,7 +18,7 @@ const poppins = Poppins({
 });
 
 export default async function RootLayout({ children }) {
-  const categoryData = await getCategoryData();
+  const categoryData = bagasseCategories;
   const contactData = await getContactData();
   return (
     <html lang="en">

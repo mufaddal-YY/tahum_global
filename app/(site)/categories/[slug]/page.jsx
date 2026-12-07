@@ -1,35 +1,53 @@
+import { notFound } from "next/navigation";
 import Cta from "@/components/Common/Cta";
 import PageBanner from "@/components/Common/PageBanner";
-import ProductCard from "@/components/Products/ProductCard";
+import BagasseProductCard from "@/components/Products/BagasseProductCard";
+import { bagasseCategories, getBagasseCategory } from "@/lib/bagasseData";
 
-import { getCategoryDetailData } from "@/sanity/fetchedData";
+export const dynamicParams = false;
 
-export const metadata = {
-  title: "Tahum Global LLP",
-  description: "",
-};
+export function generateStaticParams() {
+  return bagasseCategories.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const category = getBagasseCategory(slug);
+  if (!category) return {};
+  return {
+    title: `Bagasse ${category.headline} | Tahum Global LLP`,
+    description: `${category.description} ${category.subHeadline}.`,
+  };
+}
 
 const CategoryPage = async ({ params }) => {
-  const { slug } = await params; // Await params here
-  const categoryDetail = await getCategoryDetailData(slug);
+  const { slug } = await params;
+  const category = getBagasseCategory(slug);
+  if (!category) notFound();
+
   return (
     <main>
       <PageBanner
-        headline={categoryDetail?.headline}
-        subHeadline={categoryDetail?.subHeadline}
+        headline={`Bagasse ${category.headline}`}
+        subHeadline={category.subHeadline}
       />
       <main className="bg-white">
-        <section className="py-[50px] container">
+        <section className="container pt-[40px] lg:pt-[50px]">
+          <p className="text-md w-full lg:w-3/4 px-2 text-gray-600 font-regular">
+            {category.description}
+          </p>
+        </section>
+        <section className="pt-4 pb-[50px] container">
           <article className="flex flex-col lg:flex-row flex-wrap">
-            {categoryDetail.products.map((data, idx) => (
-              <div className="w-full lg:w-1/2 p-2" key={idx}>
-                <ProductCard categoryDetail={categoryDetail} data={data} />
+            {category.products.map((data) => (
+              <div className="w-full lg:w-1/2 p-2" key={data.productSlug}>
+                <BagasseProductCard categorySlug={category.slug} data={data} />
               </div>
             ))}
           </article>
         </section>
       </main>
-      <Cta /> {/*done*/}
+      <Cta />
     </main>
   );
 };
